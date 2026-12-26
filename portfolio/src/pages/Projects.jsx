@@ -1,77 +1,382 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  FaRobot,
+  FaFileAlt,
+  FaComments,
+  FaChartLine,
+  FaHeartbeat,
+  FaNewspaper,
+  FaShieldAlt,
+  FaBook,
+  FaUtensils,
+  FaTruck,
+  FaPlayCircle,
+  FaCloudSun,
+  FaGithub,
+  FaExternalLinkAlt,
+  FaPenNib,
+  FaGraduationCap,
+} from "react-icons/fa";
+import PageTransition from "../components/PageTransition";
+
 const projects = [
   {
+    title: "Blogging Website (InkWell)",
+    category: "Full-Stack",
+    description:
+      "Full-stack blogging platform built with React, Vite, Node.js, Express, and MongoDB for creating and managing posts.",
+    tags: ["TypeScript", "React", "Node.js", "Express", "MongoDB"],
+    github: "https://github.com/Ad2iti2003/Blogging_Website",
+    img: "https://enstinemuki.com/wp-content/uploads/2024/01/blogging.jpg",
+    gradient: "from-fuchsia-500/35 via-purple-900/60 to-neutral-950",
+    iconColor: "text-fuchsia-300",
+    icon: FaPenNib,
+  },
+  {
+    title: "GATEPulse (GATE Test Web)",
+    category: "Full-Stack",
+    description:
+      "Full-stack GATE CS & DA preparation platform with year-wise syllabi, PYQ & recruitment banks with KaTeX solutions, a SymPy-verified Python/Pydantic AI question generator, and a TCS iON-style CBT mock engine.",
+    tags: ["TypeScript", "React", "Node.js", "Python", "Pydantic", "SymPy"],
+    github: "https://github.com/Ad2iti2003/Gate_test",
+    img: "https://assets.smallbusinesscomputing.com/uploads/2022/02/NinjaOne.png",
+    gradient: "from-blue-500/40 via-indigo-900/60 to-neutral-950",
+    iconColor: "text-blue-300",
+    icon: FaGraduationCap,
+  },
+  {
+    title: "AI Job Application Assistant",
+    category: "AI & ML",
+    description:
+      "Extracts job requirements, matches them to your resume with evidence, drafts answers for approval, and fills application forms via Playwright.",
+    tags: ["React", "Node.js", "Groq LLM", "Playwright"],
+    github: "https://github.com/Ad2iti2003/job-assistent",
+    img: "https://d112y698adiu2z.cloudfront.net/photos/production/software_photos/003/626/371/datas/original.png",
+    gradient: "from-pink-600/40 via-purple-900/60 to-neutral-950",
+    iconColor: "text-pink-300",
+    icon: FaRobot,
+  },
+  {
+    title: "Resume AI Information Extractor",
+    category: "AI & ML",
+    description:
+      "Converts unstructured PDF/text resumes into validated JSON candidate profiles using an LLM, Pydantic schemas, FastAPI, and MongoDB.",
+    tags: ["Python", "FastAPI", "Pydantic", "MongoDB", "LLM"],
+    github: "https://github.com/Ad2iti2003/Resume_ai",
+    img: "https://tse3.mm.bing.net/th/id/OIP.Lk2nheYNRYHZ4b9uDR8OhwHaFQ?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+    gradient: "from-orange-500/40 via-amber-900/50 to-neutral-950",
+    iconColor: "text-orange-300",
+    icon: FaFileAlt,
+  },
+  {
+    title: "AI Chatbot (Streaming)",
+    category: "Full-Stack",
+    description:
+      "Real-time streaming LLM chatbot with 3 prompt modes, temperature slider, multi-turn conversation memory, stop control, and error handling.",
+    tags: ["React", "Node.js", "Groq API", "Streaming"],
+    github: "https://github.com/Ad2iti2003/AI_Chatbot",
+    img: "https://images.prismic.io/intuzwebsite/d9daef05-a416-4e84-b0f8-2d5e2e3b58d8_A+Comprehensive+Guide+to+Building+an+AI+Chatbot%402x.png?auto=compress,format",
+    gradient: "from-cyan-500/35 via-blue-900/60 to-neutral-950",
+    iconColor: "text-cyan-300",
+    icon: FaComments,
+  },
+  {
+    title: "E-Commerce Data Analysis",
+    category: "AI & ML",
+    description:
+      "Python data cleaning and exploratory analysis workflow designed to process and extract insights from e-commerce datasets.",
+    tags: ["Python", "Data Cleaning", "Analytics"],
+    github: "https://github.com/Ad2iti2003/E-Commerce_analysis",
+    img: "https://user-images.githubusercontent.com/73987736/233604932-505eecb3-018d-453b-aa34-91e3435f0ea3.png",
+    gradient: "from-emerald-500/35 via-teal-900/55 to-neutral-950",
+    iconColor: "text-emerald-300",
+    icon: FaChartLine,
+  },
+  {
+    title: "RAG Rural Health Advisory",
+    category: "AI & ML",
+    description:
+      "Retrieval-Augmented Generation system concept delivering rural health guidance grounded strictly in verified government documents.",
+    tags: ["RAG", "LLM", "NLP"],
+    github: "https://github.com/Ad2iti2003/RAG-Based-Rural-Health-Advisory-System",
+    img: "https://insighthealthadvisory.com.au/wp-content/uploads/2023/08/home-A-1.png",
+    gradient: "from-rose-500/35 via-red-950/60 to-neutral-950",
+    iconColor: "text-rose-300",
+    icon: FaHeartbeat,
+  },
+  {
+    title: "Influential News Classifier",
+    category: "AI & ML",
+    description:
+      "Multi-page Streamlit web application for classifying influential news articles using Natural Language Processing techniques.",
+    tags: ["Python", "NLP", "Streamlit"],
+    github:
+      "https://github.com/Ad2iti2003/Influential-news-article-classification-using-NLP",
+    img: "https://static.wixstatic.com/media/51f25c_e4c6a5a0678548e19bf44c9d015bb162~mv2.jpg/v1/fit/w_2500,h_1330,al_c/51f25c_e4c6a5a0678548e19bf44c9d015bb162~mv2.jpg",
+    gradient: "from-indigo-500/40 via-slate-900/70 to-neutral-950",
+    iconColor: "text-indigo-300",
+    icon: FaNewspaper,
+  },
+  {
+    title: "Scam Email Detection",
+    category: "AI & ML",
+    description:
+      "Machine learning classifier built in Jupyter Notebook to detect spam and scam emails from a labeled message dataset.",
+    tags: ["Python", "ML", "Jupyter"],
+    github: "https://github.com/Ad2iti2003/Scam-Email-detection",
+    img: "https://intersys.co.uk/wp-content/uploads/Phishing-email-graphic-1280x1163.jpg",
+    gradient: "from-violet-500/35 via-fuchsia-950/60 to-neutral-950",
+    iconColor: "text-violet-300",
+    icon: FaShieldAlt,
+  },
+  {
     title: "Book Recommendation System",
+    category: "Full-Stack",
+    description:
+      "Interactive book discovery and recommendation app.",
+    tags: ["JavaScript", "Web App"],
     img: "https://images.unsplash.com/photo-1524985069026-dd778a71c7b4",
-    github: "https://github.com/Ad2iti2003/book-recommendation-system"
+    github: "https://github.com/Ad2iti2003/book-recommendation-system",
+    gradient: "from-amber-500/30 via-neutral-900 to-neutral-950",
+    iconColor: "text-amber-300",
+    icon: FaBook,
   },
   {
     title: "Recipe App",
+    category: "Web",
+    description:
+      "Browse and explore recipes with a clean, responsive mobile experience.",
+    tags: ["React Native"],
     img: "https://images.unsplash.com/photo-1498837167922-ddd27525d352",
-    github: "https://github.com/Ad2iti2003/Recipe-App"
+    github: "https://github.com/Ad2iti2003/Recipe-App",
+    gradient: "from-lime-500/25 via-neutral-900 to-neutral-950",
+    iconColor: "text-lime-300",
+    icon: FaUtensils,
   },
   {
     title: "Food Delivery Website",
+    category: "Full-Stack",
+    description:
+      "Modern food ordering and delivery web application with interactive menu browsing.",
+    tags: ["JavaScript", "Full-Stack"],
     img: "https://th.bing.com/th/id/OIP.G4ILpqtO5Z7CHzLql62roAHaFS?w=271&h=194&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
-    github: "https://github.com/Ad2iti2003/food_delivery_web"
+    github: "https://github.com/Ad2iti2003/food_delivery_web",
+    gradient: "from-orange-500/30 via-neutral-900 to-neutral-950",
+    iconColor: "text-orange-300",
+    icon: FaTruck,
   },
   {
-    title: "Vedio player web",
+    title: "Video Player Web",
+    category: "Web",
+    description:
+      "Custom web-based video player interface with smooth playback controls.",
+    tags: ["JavaScript", "HTML5"],
     img: "https://prod-images.dacast.com/wp-content/uploads/2022/11/video-playyer-html5.jpeg",
-    github: "https://github.com/Ad2iti2003/vedio-player"
+    github: "https://github.com/Ad2iti2003/vedio-player",
+    gradient: "from-sky-500/30 via-neutral-900 to-neutral-950",
+    iconColor: "text-sky-300",
+    icon: FaPlayCircle,
   },
   {
     title: "Weather Prediction",
+    category: "Web",
+    description:
+      "Lightweight web app for viewing and predicting weather conditions.",
+    tags: ["HTML", "CSS", "JavaScript"],
     img: "https://tse3.mm.bing.net/th/id/OIP.uQMzWPQcS3nf2aejjZ2DTAHaFx?rs=1&pid=ImgDetMain&o=7&rm=3",
-    github: "https://github.com/Ad2iti2003/weather-prediction"
-
-  }
+    github: "https://github.com/Ad2iti2003/weather-prediction",
+    gradient: "from-blue-500/30 via-neutral-900 to-neutral-950",
+    iconColor: "text-blue-300",
+    icon: FaCloudSun,
+  },
 ];
 
-const Projects = () => {
+const categories = ["All", "AI & ML", "Full-Stack", "Web"];
+
+function ProjectCard({ project, index }) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const Icon = project.icon;
+  const showImage = project.img && !imgFailed;
+
   return (
-    <section className="min-h-screen bg-black text-white pt-28 px-10">
-      <h2 className="text-3xl font-bold text-orange-500 text-center mb-12 tracking-wide">
-        PROJECTS
-      </h2>
-
-      <div className="grid md:grid-cols-2 gap-10 max-w-6xl mx-auto">
-
-        {projects.map((project, i) => (
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 28, scale: 0.96 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.2 } }}
+      transition={{
+        duration: 0.45,
+        delay: Math.min(index * 0.05, 0.35),
+        ease: [0.22, 1, 0.36, 1],
+        layout: { type: "spring", stiffness: 260, damping: 28 },
+      }}
+      whileHover={{ y: -6 }}
+      className="group relative flex flex-col bg-neutral-900/90 border border-neutral-800 hover:border-orange-500/40 rounded-2xl overflow-hidden shadow-lg hover:shadow-orange-500/10 transition-colors"
+    >
+      {/* Card Header / Image */}
+      <div className="relative h-40 sm:h-48 overflow-hidden">
+        {showImage ? (
+          <img
+            src={project.img}
+            alt={project.title}
+            onError={() => setImgFailed(true)}
+            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+          />
+        ) : (
           <div
-            key={i}
-            className="group bg-neutral-900 border border-neutral-800 rounded-2xl overflow-hidden hover:scale-[1.03] transition duration-300"
+            className={`w-full h-full bg-gradient-to-br ${project.gradient} flex items-center justify-center relative`}
           >
-            
-            {/* Image */}
-            <div className="h-52 overflow-hidden">
-              <img
-                src={project.img}
-                alt={project.title}
-                className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
-              />
-            </div>
-
-            {/* Content */}
-            <div className="p-6 flex justify-between items-center">
-              <h3 className="font-semibold text-lg">{project.title}</h3>
-
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-white text-black px-4 py-2 rounded-full text-sm hover:bg-orange-500 hover:text-white transition"
-              >
-                GitHub ↗
-              </a>
-            </div>
-
+            {/* Subtle grid overlay */}
+            <div
+              className="absolute inset-0 opacity-20"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)",
+                backgroundSize: "24px 24px",
+              }}
+            />
+            <motion.div
+              whileHover={{ scale: 1.15, rotate: -4 }}
+              transition={{ type: "spring", stiffness: 300, damping: 18 }}
+              className={`relative z-10 p-5 rounded-2xl bg-black/35 border border-white/10 backdrop-blur-sm ${project.iconColor}`}
+            >
+              <Icon size={40} />
+            </motion.div>
           </div>
-        ))}
+        )}
 
+        {/* Category badge */}
+        <div className="absolute top-3 left-3 pointer-events-none">
+          <span className="px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider rounded-full bg-black/65 text-gray-200 border border-white/10 backdrop-blur-sm">
+            {project.category}
+          </span>
+        </div>
       </div>
-    </section>
+
+      {/* Card Body */}
+      <div className="p-4 sm:p-6 flex flex-col flex-1">
+        <h3 className="font-semibold text-base sm:text-lg text-white group-hover:text-orange-400 transition-colors">
+          {project.title}
+        </h3>
+
+        <p className="text-gray-400 text-sm mt-2 leading-relaxed flex-1">
+          {project.description}
+        </p>
+
+        {/* Tech tags */}
+        <div className="flex flex-wrap gap-1.5 mt-4">
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              className="px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-white/5 text-gray-300 border border-white/10"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        {/* Action links */}
+        <div className="flex flex-wrap items-center gap-3 mt-5 pt-4 border-t border-white/10">
+          <motion.a
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[40px] inline-flex items-center gap-2 bg-white text-black px-4 py-2 rounded-full text-xs font-medium hover:bg-orange-500 hover:text-white transition"
+          >
+            <FaGithub size={14} /> GitHub
+          </motion.a>
+
+          {project.live && (
+            <motion.a
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 border border-white/20 text-gray-200 px-4 py-2 rounded-full text-xs font-medium hover:bg-white/10 hover:text-white transition"
+            >
+              <FaExternalLinkAlt size={10} /> Live Demo
+            </motion.a>
+          )}
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
+const Projects = () => {
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  const filtered =
+    activeCategory === "All"
+      ? projects
+      : projects.filter((p) => p.category === activeCategory);
+
+  return (
+    <PageTransition>
+      <section className="relative min-h-[100dvh] bg-black text-white pt-24 sm:pt-28 pb-16 sm:pb-20 px-4 sm:px-6 md:px-10 overflow-x-clip">
+        {/* Ambient glow */}
+        <div className="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 w-72 sm:w-[36rem] h-56 sm:h-72 rounded-full bg-orange-500/10 blur-3xl" />
+
+        <div className="relative z-10 max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="text-center mb-8 sm:mb-10"
+          >
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-orange-500 tracking-wide">
+              PROJECTS
+            </h2>
+            <p className="text-gray-400 text-xs sm:text-sm mt-3 max-w-xl mx-auto px-1">
+              A selection of my latest AI/LLM systems, full-stack web apps, and machine learning projects synced from GitHub.
+            </p>
+          </motion.div>
+
+          {/* Animated filter tabs */}
+          <div className="flex flex-wrap justify-center gap-2 mb-8 sm:mb-12">
+            {categories.map((cat) => {
+              const isActive = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCategory(cat)}
+                  className={`relative min-h-[38px] px-3.5 sm:px-5 py-2 rounded-full text-xs md:text-sm font-medium transition-colors cursor-pointer ${
+                    isActive ? "text-black" : "text-gray-400 hover:text-white"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="project-filter"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-orange-400 to-pink-500"
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Projects grid */}
+          <motion.div
+            layout
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7"
+          >
+            <AnimatePresence mode="popLayout">
+              {filtered.map((project, i) => (
+                <ProjectCard key={project.title} project={project} index={i} />
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        </div>
+      </section>
+    </PageTransition>
   );
 };
 
 export default Projects;
-
