@@ -337,11 +337,7 @@ function ProjectCard({ project, index }) {
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              className={`min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium transition ${
-                project.github
-                  ? "border border-white/20 text-gray-200 hover:bg-white/10 hover:text-white"
-                  : "bg-gradient-to-r from-orange-500 to-pink-500 text-white hover:shadow-lg hover:shadow-orange-500/25"
-              }`}
+              className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-gradient-to-r from-orange-500 to-pink-500 text-white hover:shadow-lg hover:shadow-orange-500/25 transition"
             >
               <FaExternalLinkAlt size={10} /> Live Demo
             </motion.a>
