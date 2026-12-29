@@ -17,10 +17,46 @@ import {
   FaExternalLinkAlt,
   FaPenNib,
   FaGraduationCap,
+  FaUniversity,
+  FaCode,
+  FaBrain,
 } from "react-icons/fa";
 import PageTransition from "../components/PageTransition";
 
 const projects = [
+  {
+    title: "NITJ Hub — Student Marketplace",
+    category: "Full-Stack",
+    description:
+      "Peer-to-peer campus marketplace and companion for verified @nitj.ac.in students featuring a Student Store (books, cycles, electronics, hostel essentials), Rides, Wanted, Lost & Found, and in-app chat.",
+    tags: ["Web App", "Campus Marketplace", "Chat"],
+    live: "https://nitj-webapp.vercel.app",
+    gradient: "from-teal-500/40 via-emerald-900/60 to-neutral-950",
+    iconColor: "text-teal-300",
+    icon: FaUniversity,
+  },
+  {
+    title: "DSA Daily",
+    category: "Full-Stack",
+    description:
+      "Daily DSA practice and tracking web app featuring daily goals, streak tracking, Easy/Medium/Hard problem lists, personal notes, a Python 3 test runner, and an integrated AI tutor.",
+    tags: ["Python", "AI Tutor", "DSA Tracker"],
+    live: "https://akumari252003.pythonanywhere.com/",
+    gradient: "from-amber-500/40 via-orange-900/60 to-neutral-950",
+    iconColor: "text-amber-300",
+    icon: FaCode,
+  },
+  {
+    title: "AditiOS — Personal AI Assistant",
+    category: "AI & ML",
+    description:
+      "Personal AI assistant web application (AditiOS) deployed live on Vercel.",
+    tags: ["AI Assistant", "Web App"],
+    live: "https://aditi-os.vercel.app/",
+    gradient: "from-sky-500/40 via-indigo-900/60 to-neutral-950",
+    iconColor: "text-sky-300",
+    icon: FaBrain,
+  },
   {
     title: "Blogging Website (InkWell)",
     category: "Full-Stack",
@@ -278,16 +314,18 @@ function ProjectCard({ project, index }) {
 
         {/* Action links */}
         <div className="flex flex-wrap items-center gap-3 mt-5 pt-4 border-t border-white/10">
-          <motion.a
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="min-h-[40px] inline-flex items-center gap-2 bg-white text-black px-4 py-2 rounded-full text-xs font-medium hover:bg-orange-500 hover:text-white transition"
-          >
-            <FaGithub size={14} /> GitHub
-          </motion.a>
+          {project.github && (
+            <motion.a
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[40px] inline-flex items-center gap-2 bg-white text-black px-4 py-2 rounded-full text-xs font-medium hover:bg-orange-500 hover:text-white transition"
+            >
+              <FaGithub size={14} /> GitHub
+            </motion.a>
+          )}
 
           {project.live && (
             <motion.a
@@ -296,7 +334,11 @@ function ProjectCard({ project, index }) {
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 border border-white/20 text-gray-200 px-4 py-2 rounded-full text-xs font-medium hover:bg-white/10 hover:text-white transition"
+              className={`min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium transition ${
+                project.github
+                  ? "border border-white/20 text-gray-200 hover:bg-white/10 hover:text-white"
+                  : "bg-gradient-to-r from-orange-500 to-pink-500 text-white hover:shadow-lg hover:shadow-orange-500/25"
+              }`}
             >
               <FaExternalLinkAlt size={10} /> Live Demo
             </motion.a>
