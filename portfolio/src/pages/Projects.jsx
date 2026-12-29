@@ -30,6 +30,7 @@ const projects = [
     description:
       "Peer-to-peer campus marketplace and companion for verified @nitj.ac.in students featuring a Student Store (books, cycles, electronics, hostel essentials), Rides, Wanted, Lost & Found, and in-app chat.",
     tags: ["Web App", "Campus Marketplace", "Chat"],
+    github: "https://github.com/Ad2iti2003/NITJ_webapp",
     live: "https://nitj-webapp.vercel.app",
     gradient: "from-teal-500/40 via-emerald-900/60 to-neutral-950",
     iconColor: "text-teal-300",
@@ -41,6 +42,7 @@ const projects = [
     description:
       "Daily DSA practice and tracking web app featuring daily goals, streak tracking, Easy/Medium/Hard problem lists, personal notes, a Python 3 test runner, and an integrated AI tutor.",
     tags: ["Python", "AI Tutor", "DSA Tracker"],
+    github: "https://github.com/Ad2iti2003/DSA_app",
     live: "https://akumari252003.pythonanywhere.com/",
     gradient: "from-amber-500/40 via-orange-900/60 to-neutral-950",
     iconColor: "text-amber-300",
@@ -52,6 +54,7 @@ const projects = [
     description:
       "Personal AI assistant web application (AditiOS) deployed live on Vercel.",
     tags: ["AI Assistant", "Web App"],
+    github: "https://github.com/Ad2iti2003/AditiOS",
     live: "https://aditi-os.vercel.app/",
     gradient: "from-sky-500/40 via-indigo-900/60 to-neutral-950",
     iconColor: "text-sky-300",
