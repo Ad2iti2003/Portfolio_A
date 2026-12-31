@@ -82,7 +82,7 @@ const Home = () => {
               className="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-pink-500 via-orange-500 to-blue-500 opacity-75 blur-sm"
             />
             <motion.img
-              src="https://tse3.mm.bing.net/th/id/OIP.lYIKLOnLoQUA5TaBglRuvwHaHt?w=942&h=980&rs=1&pid=ImgDetMain&o=7&rm=3"
+              src="/projects/profile.webp"
               alt="Aditi Kumari"
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
