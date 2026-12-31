@@ -1,3 +1,3 @@
 # Portfolio.
 
-Link - https://bright-horse-10c846.netlify.app/
+Link - https://aditi-kumari-portfolio.vercel.app/
