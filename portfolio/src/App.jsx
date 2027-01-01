@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from "fra
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Projects from "./pages/Projects";
+import ProjectDetail from "./pages/ProjectDetail";
 import Experience from "./pages/Experience";
 import Journey from "./pages/Journey";
 import Contact from "./pages/Contact";
@@ -31,6 +32,7 @@ function AnimatedRoutes() {
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Home />} />
         <Route path="/projects" element={<Projects />} />
+        <Route path="/projects/:slug" element={<ProjectDetail />} />
         <Route path="/experience" element={<Experience />} />
         <Route path="/journey" element={<Journey />} />
         <Route path="/contact" element={<Contact />} />

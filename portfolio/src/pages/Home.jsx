@@ -147,7 +147,7 @@ const Home = () => {
             <motion.a
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.96 }}
-              href="https://drive.google.com/file/d/1HDYrviEFzzj-u6LTJ6QnP563ZW1fBkDP/view?usp=drivesdk"
+              href="https://drive.google.com/file/d/10-69lfeafzD5uPxM3O9zWS0RQtOGgLJz/view?usp=drivesdk"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto min-h-[44px] inline-flex justify-center items-center gap-2 border border-white/30 text-sm sm:text-base px-6 py-2.5 rounded-full hover:bg-white hover:text-black transition"
